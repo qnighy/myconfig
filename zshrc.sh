@@ -304,7 +304,7 @@ case "${TERM}" in
       # $1 = command line executed (including arguments)
       # %m = host name
       local title
-      if [[ ! -n ${ZSH_LOCAL_TITLE-} ]]; then
+      if [[ -n ${ZSH_LOCAL_TITLE-} ]]; then
         title="$1"
       else
         title="$1 (@${HOST})"
