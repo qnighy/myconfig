@@ -303,11 +303,14 @@ case "${TERM}" in
     preexec_terminal_title() {
       # $1 = command line executed (including arguments)
       # %m = host name
-      if [[ -n ${ZSH_LOCAL_TITLE-} ]]; then
-        print -nP "\e]0;\$1\a"
+      local title
+      if [[ ! -n ${ZSH_LOCAL_TITLE-} ]]; then
+        title="$1"
       else
-        print -nP "\e]0;\$1 (@%m)\a"
+        title="$1 (@${HOST})"
       fi
+      # Drop controls from title not to break OSC
+      print -rn -- $'\e]0;'"${title//[[:cntrl:]]/}"$'\a'
     }
     add-zsh-hook preexec preexec_terminal_title
     ;;
